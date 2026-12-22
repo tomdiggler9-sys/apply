@@ -6,15 +6,14 @@
   <title>InterAction WorkStudy Program</title>
   <script>
     const SUPABASE_URL = "https://jwgnooueiqvnwdbxmpth.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_PDBraEM86jVaeG8UkPKN8Q_TZd1vjfe";
+    const SUPABASE_KEY = "sb_publishable_PDBraEM86jVaeG8UkPKN8Q_TZd1vjfe";
     const target = "https://streamlit.app" + window.location.search + window.location.hash;
 
     fetch(`${SUPABASE_URL}/rest/v1/link_clicks`, {
       method: "POST",
       keepalive: true,
       headers: {
-        "apikey": SUPABASE_ANON_KEY,
-        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "apikey": SUPABASE_KEY,
         "Content-Type": "application/json",
         "Prefer": "return=minimal"
       },
