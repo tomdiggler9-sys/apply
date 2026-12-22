@@ -2,12 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>InterAction WorkStudy Program</title>
   <script>
-    window.location.replace("https://streamlit.app" + window.location.search);
+    const SUPABASE_URL = "https://jwgnooueiqvnwdbxmpth.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_PDBraEM86jVaeG8UkPKN8Q_TZd1vjfe";
+    const target = "https://streamlit.app" + window.location.search + window.location.hash;
+
+    fetch(`${SUPABASE_URL}/rest/v1/link_clicks`, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({
+        query_params: window.location.search || "/",
+        referrer: document.referrer || "direct",
+        user_agent: navigator.userAgent
+      })
+    }).finally(() => window.location.replace(target));
+
+    setTimeout(() => window.location.replace(target), 800);
   </script>
 </head>
-<body>
-  <p>Redirecting to <a href="https://streamlit.app">InterAction WorkStudy Portal</a>...</p>
+<body style="font-family: sans-serif; text-align: center; padding: 3rem;">
+  <p>Redirecting to <a id="fallback" href="https://streamlit.app">InterAction WorkStudy Portal</a>...</p>
+  <script>
+    document.getElementById("fallback").href = "https://streamlit.app" + window.location.search;
+  </script>
 </body>
 </html>
